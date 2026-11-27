@@ -467,9 +467,15 @@
             if (active.length) {
                 apiKeyStatusText.textContent = `Custom key active for: ${active.join(", ")}`;
                 apiKeyStatusText.style.color = "#065f46";
+                toggleApiKeysBtn.textContent = "API Keys (Custom)";
+                toggleApiKeysBtn.style.borderColor = "#10b981";
+                toggleApiKeysBtn.style.color = "#065f46";
             } else {
                 apiKeyStatusText.textContent = "Using server default keys";
                 apiKeyStatusText.style.color = "var(--muted)";
+                toggleApiKeysBtn.textContent = "API Keys";
+                toggleApiKeysBtn.style.borderColor = "#93c5fd";
+                toggleApiKeysBtn.style.color = "#1d4ed8";
             }
         }
 
@@ -487,6 +493,7 @@
             else localStorage.removeItem(STORAGE_JSEARCH_KEY);
 
             updateApiKeyStatus(jp, js);
+            apiKeyPanel.style.display = "none";
         });
 
         clearApiKeysBtn.addEventListener("click", () => {
@@ -495,6 +502,7 @@
             jobsPipeKeyInput.value = "";
             jsearchKeyInput.value = "";
             updateApiKeyStatus("", "");
+            apiKeyPanel.style.display = "none";
         });
 
         loadSavedApiKeys();
@@ -693,9 +701,10 @@
             if (company) runSearch(company);
         });
 
-        document.querySelectorAll(".chip-btn").forEach((btn) => {
+        document.querySelectorAll(".chip-btn[data-company]").forEach((btn) => {
             btn.addEventListener("click", () => {
                 const company = btn.dataset.company;
+                if (!company) return;
                 companyInput.value = company;
                 runSearch(company);
             });
